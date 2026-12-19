@@ -1,0 +1,9 @@
+flowchart TD
+    START([START]) --> planner[Planner<br/><i>writes: plan</i>]
+    planner --> worker[Worker<br/><i>writes: draft</i>]
+    worker --> reviewer[Reviewer<br/><i>writes: verdict, feedback+, rejections</i>]
+    reviewer -->|approve| finalize[Finalize<br/><i>status = approved</i>]
+    reviewer -->|"reject AND rejections ≤ max_revisions"| worker
+    reviewer -->|"reject AND rejections > max_revisions"| escalate[Escalate<br/><i>status = escalated</i>]
+    finalize --> END([END])
+    escalate --> END
